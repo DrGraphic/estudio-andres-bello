@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudio Andrés Bello</title>
+<link rel="icon" type="image/png" href="brand/favicon-64.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -97,6 +99,16 @@ body.fs-lock{overflow:hidden}
 .legend{display:grid;gap:7px;font-size:13px}
 .legend div{display:flex;gap:8px;align-items:center}
 .sw{width:22px;height:12px;border-radius:2px;border:1px solid var(--rule);flex:none}
+.secnote{color:var(--ink-2);margin:-4px 0 14px;font-size:14px;max-width:70ch}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.prog{background:var(--sheet);border:1px solid var(--rule);border-top:6px solid var(--pc);border-radius:12px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.prog h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.prog p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.prog .ptag{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--pt,var(--pc))}
+.prog .pmeta{color:var(--ink);font-weight:600}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.pbtns button{font:inherit;font-size:13px;padding:7px 12px;border-radius:9px;border:1px solid var(--rule);background:var(--sheet-2);color:var(--ink);cursor:pointer}
+.pbtns button:hover{border-color:var(--pc)} .pbtns button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .days button{all:unset;cursor:pointer;display:grid;gap:4px;background:var(--sheet);border:1px solid var(--rule);border-top:6px solid var(--band,var(--sun));border-radius:12px;padding:14px 16px}
 .days button:nth-child(4n+1){--band:var(--sun)}.days button:nth-child(4n+2){--band:var(--blue)}.days button:nth-child(4n+3){--band:var(--red)}.days button:nth-child(4n+4){--band:#8FA3E6}
@@ -203,6 +215,48 @@ ul.notes li span{color:var(--ink-2)}
 <section aria-labelledby="dias">
   <h2 id="dias">Un día de trabajo en cada modo</h2>
   <div class="days" id="days"></div>
+</section>
+
+<section aria-labelledby="programas">
+  <h2 id="programas">Qué se enseña aquí</h2>
+  <p class="secnote">Los cinco programas de drgraphic, y el espacio del estudio donde se da cada uno. Los botones ponen el plano en el modo que corresponde.</p>
+  <div class="progs">
+    <article class="prog" style="--pc:#ED297A;--pt:#F45C9A">
+      <p class="ptag">Programa insignia · con Noxo Studios</p>
+      <h3>AI Professional Creator</h3>
+      <p class="pmeta">24 horas · imagen, video, voz y música con IA</p>
+      <p>Clases en el aula del estudio multipropósito. Las prácticas de foto, video y entrevista se hacen en el set, y las de audio en la sala de podcast.</p>
+      <div class="pbtns"><button type="button" data-go="m-clase">Ver aula</button><button type="button" data-go="m-foto">Ver set</button><button type="button" data-go="mu-pod">Ver podcast</button></div>
+    </article>
+    <article class="prog" style="--pc:var(--sun)">
+      <p class="ptag">Emprendedores y pequeñas empresas</p>
+      <h3>ChatGPT Business Accelerator</h3>
+      <p class="pmeta">24 horas · 8 clases de 3 horas</p>
+      <p>Grupo de 8 en el aula del estudio multipropósito, cada uno con su mesa y su laptop.</p>
+      <div class="pbtns"><button type="button" data-go="m-clase">Ver aula</button></div>
+    </article>
+    <article class="prog" style="--pc:var(--blue);--pt:#9DB0EE">
+      <p class="ptag">Profesionales y equipos</p>
+      <h3>Claude Fundamentals</h3>
+      <p class="pmeta">12 horas · 4 clases de 3 horas</p>
+      <p>Grupo de 8 en la sala de música en modo clase, con pantalla al norte. Así el aula del estudio queda libre para sesiones de fotos.</p>
+      <div class="pbtns"><button type="button" data-go="mu-cls">Ver sala en clase</button></div>
+    </article>
+    <article class="prog" style="--pc:var(--red);--pt:#FF6B6F">
+      <p class="ptag">Empresas</p>
+      <h3>Claude Cowork for Business</h3>
+      <p class="pmeta">24 horas · 8 clases de 3 horas</p>
+      <p>Aula del estudio para los grupos. Las asesorías a una empresa se dan en la oficina de vidrio del lobby.</p>
+      <div class="pbtns"><button type="button" data-go="m-clase">Ver aula</button></div>
+    </article>
+    <article class="prog" style="--pc:#8FA3E6">
+      <p class="ptag">Docentes e instituciones</p>
+      <h3>ChatGPT for Educators</h3>
+      <p class="pmeta">24 horas · 8 clases de 3 horas</p>
+      <p>Sala de música en modo clase. Las demostraciones de video para clases se graban en el set del estudio.</p>
+      <div class="pbtns"><button type="button" data-go="mu-cls">Ver sala en clase</button></div>
+    </article>
+  </div>
 </section>
 
 <section aria-labelledby="areas">
@@ -528,6 +582,11 @@ const RENDERS = [
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) close(); });
 })();
 
+
+document.querySelectorAll(".pbtns button[data-go]").forEach(b => b.addEventListener("click", () => {
+  const t = document.getElementById(b.dataset.go); if (t) t.click();
+  const v = document.querySelector(".viewer"); if (v) v.scrollIntoView({behavior: "smooth", block: "start"});
+}));
 </script>
 
 <script type="module">
